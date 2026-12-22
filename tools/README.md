@@ -10,12 +10,13 @@ npm run build      # rewrites ../assets and the generated blocks of ../README.md
 npm run preview    # renders ../README.md through GitHub's markdown API into ../.preview/*.html (needs gh)
 ```
 
-## Changing what the profile says
+## Files
 
-Edit `content.mjs` and run the build: the name and role line, the three disciplines, every card
-(title, chips, [Lucide](https://lucide.dev) icon name) and both colour themes live
-there. The build warns when two cards that share a row need different heights, or when a title
-does not fit.
+- `content.mjs`: everything the profile says (name, roles, email, the three disciplines and their
+  cards) and both colour themes. The two sentences under the hero are plain text in `../README.md`.
+- `build.mjs`: the drawings (the stack in the hero, one scene per discipline, the cards, the
+  contact line), their motion, and the README blocks.
+- `svg.mjs`: outlined text, line wrapping and isometric boxes.
 
 ## How it renders on GitHub
 
@@ -25,20 +26,20 @@ does not fit.
 - Dark and light variants are swapped with `<picture>`, which follows the viewer's GitHub theme.
   Image URLs are absolute (`assetBase` in `content.mjs`), because the GitHub mobile apps do not
   resolve relative paths inside `<picture>`.
-- Cards are 400 px wide inline images: two per row on a desktop (the profile README is 846 px
-  wide), one per row on a phone.
-- Be careful with `<picture>` sources that combine a width with `prefers-color-scheme`. For viewers
-  who force a theme, GitHub's `themed-picture` script replaces the whole media attribute of every
-  colour-scheme source with "always match" or "not all", which drops the width. The common
-  `(max-width: 600px) and (prefers-color-scheme: dark)` pattern therefore shows the phone image on
-  desktops. The hero avoids this by making dark the `<img>` fallback and listing the desktop-light
-  source first (see the comment above `picture()` in `build.mjs`); headings and the footer switch
-  layout with a width query inside the SVG instead.
+- The images have no background, so the same dark files work on the dark, dimmed and high contrast
+  themes.
+- The README column is 846 px wide in windows from 1280 px up, 590 px at 1024 px, 398 px at 768 px
+  and 308 px on a 390 px phone.
+- Do not add width conditions to the `<picture>` sources. For viewers who force a theme, GitHub's
+  `themed-picture` script replaces the whole media attribute of every colour-scheme source with
+  "always match" or "not all", which drops the width. The layout adapts without them: the hero and
+  the headings carry a second, larger setting of their text and switch to it with a width query
+  inside the SVG (`PHONE` in `build.mjs`), and the cards are separate 375 px inline images, two per
+  row where they fit and one per row where they do not.
 - No `prefers-color-scheme` inside the SVGs: Safari ignores it for images.
-- Motion is limited to the hero loop and one power-on blink per card, and is switched off under
-  `prefers-reduced-motion`. The resting state of every animation is the finished frame.
+- Every animation is CSS and stops under `prefers-reduced-motion`; the resting state is the opened
+  stack.
 
-## Licences
+## Licence
 
-Archivo and JetBrains Mono are used under the SIL Open Font License (see `fonts/`). Icons are from
-Lucide (ISC licence).
+Familjen Grotesk is used under the SIL Open Font License (see `fonts/`).

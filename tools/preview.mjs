@@ -31,8 +31,8 @@ function resolvePictures(markup, { dark, mobile }) {
   });
 }
 
-// Page colours of GitHub's themes. Dimmed and high contrast reuse the dark assets, so they are here to
-// check that the elements without a panel of their own (headings, footer) still read on those canvases.
+// Page colours of GitHub's themes. Dimmed and high contrast reuse the dark assets, which have no background
+// of their own, so they are here to check that everything still reads on those canvases.
 const palette = {
   dark: { assets: 'dark', bg: '#0d1117', fg: '#e6edf3', border: '#30363d', link: '#4493f8', row: '#161b22' },
   light: { assets: 'light', bg: '#ffffff', fg: '#1f2328', border: '#d0d7de', link: '#0969da', row: '#f6f8fa' },
